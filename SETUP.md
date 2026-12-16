@@ -9,6 +9,7 @@ Kept up to date so any future chat can pick up the work.
 - Contact on site: phone (727) 421-5410 (text-first), email knbtimepieces@gmail.com, Instagram @knb.timepieces.
 - Area: Tampa Bay, Florida; ships nationwide (US).
 - Offers: buying, selling, trading and sourcing watches. No repairs.
+- Content source: owners' Google Business Profile (description, brands, 6 real Google reviews quoted with first name + last initial). Profile link: https://share.google/ul2gcMxCdC8PhQzLm
 - Logo: `logo.jpg` (full) and `mark.jpg` (monogram crop), from the owners' original logo file.
 
 ## Status

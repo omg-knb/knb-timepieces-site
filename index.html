@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KnB Timepieces</title>
-<meta name="claude:search" content="A first-draft homepage for KnB Timepieces, a watch business. Black and gold luxury styling with a serif monogram logo, an illustrated gold watch dial with a ticking second hand, a featured collection of sample watches, services, an about section and a contact form. Similar to a boutique jeweller or luxury watch dealer website.">
+<meta name="claude:search" content="Homepage for KnB Timepieces, a veteran-owned luxury watch dealer in Tampa Bay that buys, sells, trades and sources watches. Black and gold styling with a serif monogram logo, a ticking gold watch dial, a collection grid, services, client reviews, an about section and a contact form. Similar to a boutique jeweller or luxury watch dealer website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -91,6 +91,16 @@ textarea{min-height:120px;resize:vertical}
 @media(max-width:760px){.contact .wrap,form{grid-template-columns:minmax(0,1fr)}}
 
 .reach{display:grid;gap:10px;margin-top:28px;justify-items:start}.reach p{color:var(--mute)}
+.brands{padding-block:28px;border-bottom:1px solid var(--line)}
+.brands .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+.brands p{color:var(--mute);font-size:14px}
+.brands ul{display:flex;gap:14px 40px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-family:Cinzel,serif;font-size:clamp(18px,2vw,24px);color:var(--gold2)}
+.motto{margin-top:22px!important;font-family:Cinzel,serif;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:2px}
+.reviews .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.reviews blockquote{margin:0;background:var(--panel);border:1px solid var(--line);padding:26px;display:grid;gap:14px;align-content:start}
+.reviews blockquote p{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.4}
+.reviews cite{font-style:normal;color:var(--gold);font-size:14px}
 footer{border-top:1px solid var(--line);padding:32px max(5vw,16px);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer .brand{font-size:16px;margin:0}
@@ -106,6 +116,7 @@ footer .brand{font-size:16px;margin:0}
       <li><a href="#collection">Collection</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn" href="#contact">Enquire</a>
@@ -115,8 +126,8 @@ footer .brand{font-size:16px;margin:0}
 <header class="hero band" id="top">
   <div class="wrap">
     <div>
-      <h1>Fine watches, chosen with care</h1>
-      <p class="lede">KnB Timepieces is run by Kyle and Bart, two friends who love great watches. Every piece we offer is one we would be proud to wear ourselves. Based in Tampa Bay, shipping nationwide.</p>
+      <h1>Luxury watches, traded with integrity</h1>
+      <p class="lede">Veteran owned and operated in Tampa Bay, Florida. We buy, sell, trade and source luxury timepieces from Rolex, Omega, Tudor, Breitling and Cartier, with competitive pricing and nationwide shipping.</p>
       <div class="cta">
         <a class="btn" href="#collection">View the collection</a>
         <a class="btn ghost" href="#contact">Get in touch</a>
@@ -156,7 +167,7 @@ footer .brand{font-size:16px;margin:0}
   </div>
 </header>
 
-<div class="strip"><div class="wrap"><span>Buy</span><span>Sell</span><span>Trade</span><span>Source</span></div></div>
+<div class="strip"><div class="wrap"><span>Veteran owned</span><span>Buy</span><span>Sell</span><span>Trade</span><span>Source</span></div></div>
 
 <section class="band" id="collection">
   <div class="wrap">
@@ -167,6 +178,10 @@ footer .brand{font-size:16px;margin:0}
     <div class="grid" id="cards"></div>
     <p class="note">Sample listings for this draft. Swap in your real watches, photos and prices.</p>
   </div>
+</section>
+
+<section class="band brands">
+  <div class="wrap"><p>Brands we work with</p><ul><li>Rolex</li><li>Omega</li><li>Tudor</li><li>Breitling</li><li>Cartier</li></ul></div>
 </section>
 
 <section class="band svc" id="services">
@@ -180,11 +195,22 @@ footer .brand{font-size:16px;margin:0}
   <div class="wrap">
     <img src="logo.jpg" alt="KnB Timepieces logo">
     <div>
-      <h2>Two friends, one passion</h2>
-      <p class="lede">KnB is Kyle and Bart. We started KnB Timepieces because we love the craft behind a great watch, and we wanted to share it with people who feel the same.</p>
-      <p>Whether you are buying your first serious watch or adding to a collection, we will talk you through it plainly and help you find the right piece.</p>
+      <h2>Two veterans, one passion</h2>
+      <p class="lede">KnB Timepieces was founded by Kyle and Bart, two military veterans with a shared passion for horology and exceptional craftsmanship.</p>
+      <p>We are built on integrity, discipline and accountability. That means competitive pricing, personal service and transparency in every transaction. Our goal is to build lasting relationships with collectors and first-time buyers alike.</p>
+      <p class="motto">Veteran Owned. Integrity Driven. Passion for Precision.</p>
       <div class="duo"><div><b>Kyle</b><span>Co-founder</span></div><div><b>Bart</b><span>Co-founder</span></div></div>
     </div>
+  </div>
+</section>
+
+<section class="band reviews" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>What clients say</h2><p class="lede" style="margin-top:12px"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 6 reviews on Google</p></div>
+      <a class="btn ghost" href="https://share.google/ul2gcMxCdC8PhQzLm" rel="noopener">Read them on Google</a>
+    </div>
+    <div class="grid" id="quotes"></div>
   </div>
 </section>
 
@@ -275,6 +301,16 @@ const svc=[
  ['auth','Looking for something specific?','Tell us the watch you want and we will let you know if we can find it.']
 ];
 document.getElementById('svc').innerHTML=svc.map(([i,h,p])=>`<div class="item">${icon[i]}<h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const quotes=[
+ ['Highly recommend Kyle and KnB Timepieces! I purchased a white Omega Seamaster and couldn\'t be happier. He shipped promptly, answered all my concerns, and the watch was even better than described!','Dennis D.'],
+ ['Great experience with Kyle at KnB Timepieces. Extremely professional and quick to answer any questions I had.','Josh Y.'],
+ ['Kyle over at KnB TimePieces was awesome to work with! Super transparent, very communicative and prompt.','Bao L.'],
+ ['I bought a Tudor from Kyle at KnB TimePieces and found him a knowledgeable trader to deal with.','Ian A.'],
+ ['Kyle was super awesome and helpful. When I came to him for a watch I\'ve been wanting for a while he was able to handle everything!','Shelby T.'],
+ ['Very professional, great communication and very fair.','Brad F.']
+];
+document.getElementById('quotes').innerHTML=quotes.map(([q,n])=>`<blockquote><span class="stars" aria-label="5 stars">★★★★★</span><p>${q}</p><cite>${n}, Google review</cite></blockquote>`).join('');
 
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
