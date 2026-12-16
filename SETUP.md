@@ -40,3 +40,8 @@ Kept up to date so any future chat can pick up the work.
 - `assets/sms.js`: on phones "Text us" opens Messages; on computers it shows a QR code (generated in the browser by `assets/qrcode.js`, MIT).
 - Styles are shared in `site.css`.
 - Going live: set `preview` to false and `siteUrl`/`basePath` to the new domain in `site.config.json`, and remove the noindex meta in `index.html`.
+
+## Domain
+- knbtimepieces.com, bought by the owners on Cloudflare. DNS (Cloudflare, all "DNS only"/grey cloud): four A records for @ pointing to 185.199.108.153, .109.153, .110.153, .111.153 and CNAME www -> omg-knb.github.io.
+- GitHub Pages custom domain is set (CNAME file in the repo) with Enforce HTTPS on. The old github.io address and www both redirect to https://knbtimepieces.com/.
+- Still in preview: noindex on every page and robots.txt blocks crawlers until the owners approve going live.
