@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KnB Timepieces</title>
-<meta name="claude:search" content="Homepage for KnB Timepieces, a veteran-owned luxury watch dealer in Tampa Bay that buys, sells, trades and sources watches. Black and gold styling with a serif monogram logo, a ticking gold watch dial, a collection grid, services, client reviews, an about section and a contact form. Similar to a boutique jeweller or luxury watch dealer website.">
+<meta name="claude:search" content="Homepage for KnB Timepieces, a veteran-owned luxury watch dealer in Tampa Bay that buys, sells, trades and sources watches. Black and gold styling with a serif monogram logo, a hero watch photo, a gallery of recent pieces, services, client reviews, an about section and a contact form. Similar to a boutique jeweller or luxury watch dealer website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -43,8 +43,10 @@ nav ul a:hover{color:var(--gold2)}
 .hero h1{font-size:clamp(38px,5.4vw,64px);margin-bottom:22px}
 .hero .lede{margin-bottom:34px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.dial{width:100%;max-width:560px;margin-inline:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7))}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.dial{max-width:380px;order:-1}}
+.hero-img{width:100%;height:auto;max-width:520px;margin-inline:auto;aspect-ratio:9/10;object-fit:cover;border:1px solid var(--deep);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 8px rgba(212,175,106,.08)}
+.ph{margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:#000}.ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.ph:hover img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-img{max-width:340px;order:-1}}
 
 /* strip */
 .strip{background:linear-gradient(90deg,var(--deep),var(--gold),var(--deep));color:#14100a;padding:18px max(5vw,16px)}
@@ -113,7 +115,7 @@ footer .brand{font-size:16px;margin:0}
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.jpg" alt="KnB monogram"><span>KnB<small>TIMEPIECES</small></span></a>
     <ul>
-      <li><a href="#collection">Collection</a></li>
+      <li><a href="#collection">Pieces</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#reviews">Reviews</a></li>
@@ -129,41 +131,11 @@ footer .brand{font-size:16px;margin:0}
       <h1>Luxury watches, traded with integrity</h1>
       <p class="lede">Veteran owned and operated in Tampa Bay, Florida. We buy, sell, trade and source luxury timepieces from Rolex, Omega, Tudor, Breitling and Cartier, with competitive pricing and fully insured nationwide shipping.</p>
       <div class="cta">
-        <a class="btn" href="#collection">View the collection</a>
+        <a class="btn" href="#collection">See recent pieces</a>
         <a class="btn ghost" href="#contact">Get in touch</a>
       </div>
     </div>
-    <svg class="dial" viewBox="0 0 400 400" role="img" aria-label="Gold watch dial with KnB monogram">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2ab"/><stop offset=".5" stop-color="#c79b4f"/><stop offset="1" stop-color="#7a5a25"/></linearGradient>
-        <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2ab"/><stop offset="1" stop-color="#8a6a32"/></linearGradient>
-        <radialGradient id="face" cx=".45" cy=".38" r=".7"><stop offset="0" stop-color="#1f1a14"/><stop offset="1" stop-color="#070605"/></radialGradient>
-      </defs>
-      <!-- lugs and crown -->
-      <rect x="350" y="186" width="26" height="28" rx="5" fill="url(#g2)"/>
-      <rect x="372" y="190" width="6" height="20" rx="2" fill="#8a6a32"/>
-      <!-- case -->
-      <circle cx="200" cy="200" r="172" fill="url(#g)"/>
-      <circle cx="200" cy="200" r="160" fill="#2a2014"/>
-      <circle cx="200" cy="200" r="154" fill="url(#g2)"/>
-      <circle cx="200" cy="200" r="146" fill="url(#face)"/>
-      <!-- ticks -->
-      <g id="ticks"></g>
-      <!-- monogram -->
-      <text x="200" y="168" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="40" fill="url(#g)">KnB</text>
-      <text x="200" y="186" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="4" fill="#c79b4f">TIMEPIECES</text>
-      <!-- sub-dial -->
-      <circle cx="200" cy="262" r="28" fill="none" stroke="#5a4626" stroke-width="1.2"/>
-      <g id="subticks"></g>
-      <line id="sub" x1="200" y1="262" x2="200" y2="240" stroke="#d4af6a" stroke-width="1.6" stroke-linecap="round"/>
-      <!-- hands -->
-      <g id="hr"><path d="M196 206 L198 120 L200 112 L202 120 L204 206 Z" fill="url(#g)"/></g>
-      <g id="mn"><path d="M197 210 L199 82 L200 72 L201 82 L203 210 Z" fill="url(#g)"/></g>
-      <g id="sc"><line x1="200" y1="226" x2="200" y2="66" stroke="#f3dca4" stroke-width="1.4"/><circle cx="200" cy="200" r="3" fill="#f3dca4"/></g>
-      <circle cx="200" cy="200" r="7" fill="url(#g2)"/>
-      <!-- glass highlight -->
-      <path d="M90 140 A120 120 0 0 1 250 70 A140 140 0 0 0 90 140 Z" fill="#fff" opacity=".07"/>
-    </svg>
+    <img class="hero-img" src="images/watch-1.jpg" alt="Two-tone watch with white dial, photographed by KnB Timepieces" width="900" height="1000">
   </div>
 </header>
 
@@ -172,11 +144,11 @@ footer .brand{font-size:16px;margin:0}
 <section class="band" id="collection">
   <div class="wrap">
     <div class="head">
-      <div><h2>The collection</h2><p class="lede" style="margin-top:12px">A small, carefully kept selection. New pieces arrive often.</p></div>
+      <div><h2>Recent pieces</h2><p class="lede" style="margin-top:12px">Photographed by us, in hand.</p></div>
       <a class="btn ghost" href="#contact">Ask about a piece</a>
     </div>
     <div class="grid" id="cards"></div>
-    <p class="note">Sample listings for this draft. Swap in your real watches, photos and prices.</p>
+    <p class="note">A selection of pieces we have handled. Ask us what is available now; live inventory with prices is coming soon.</p>
   </div>
 </section>
 
@@ -249,45 +221,8 @@ footer .brand{font-size:16px;margin:0}
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
-const ticks=document.getElementById('ticks');
-let t='';
-for(let i=0;i<60;i++){
-  const a=i*6,big=i%5===0;
-  if(i%15===0){t+=`<rect x="196" y="60" width="8" height="${i===0?26:20}" fill="url(#g)" transform="rotate(${a} 200 200)"/>`;continue}
-  t+=`<line x1="200" y1="58" x2="200" y2="${big?76:64}" stroke="${big?'#d4af6a':'#6b5530'}" stroke-width="${big?3:1.2}" transform="rotate(${a} 200 200)"/>`;
-}
-ticks.innerHTML=t;
-let s='';for(let i=0;i<12;i++)s+=`<line x1="200" y1="236" x2="200" y2="${i%3?239:241}" stroke="#6b5530" stroke-width="1" transform="rotate(${i*30} 200 262)"/>`;
-document.getElementById('subticks').innerHTML=s;
-
-const hr=document.getElementById('hr'),mn=document.getElementById('mn'),sc=document.getElementById('sc'),sub=document.getElementById('sub');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tick(){
-  const d=new Date(),S=d.getSeconds(),M=d.getMinutes()+S/60,H=d.getHours()%12+M/60;
-  hr.setAttribute('transform',`rotate(${H*30} 200 200)`);
-  mn.setAttribute('transform',`rotate(${M*6} 200 200)`);
-  sc.setAttribute('transform',`rotate(${S*6} 200 200)`);
-  sub.setAttribute('transform',`rotate(${(d.getMinutes()%30)*12} 200 262)`);
-}
-tick();if(!still)setInterval(tick,1000);
-
-const watch=(face,metal,strap)=>`<svg viewBox="0 0 200 260" aria-hidden="true">
-<rect x="70" y="0" width="60" height="260" rx="10" fill="${strap}"/>
-<rect x="64" y="48" width="72" height="22" rx="6" fill="${metal}"/><rect x="64" y="190" width="72" height="22" rx="6" fill="${metal}"/>
-<rect x="166" y="120" width="12" height="20" rx="3" fill="${metal}"/>
-<circle cx="100" cy="130" r="70" fill="${metal}"/><circle cx="100" cy="130" r="62" fill="#1a1510"/><circle cx="100" cy="130" r="58" fill="${face}"/>
-${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<line x1="100" y1="78" x2="100" y2="${i%3?84:88}" stroke="${metal}" stroke-width="${i%3?1.5:3}" transform="rotate(${i*30} 100 130)"/>`).join('')}
-<line x1="100" y1="130" x2="100" y2="96" stroke="${metal}" stroke-width="4" stroke-linecap="round" transform="rotate(-60 100 130)"/>
-<line x1="100" y1="130" x2="100" y2="82" stroke="${metal}" stroke-width="3" stroke-linecap="round" transform="rotate(50 100 130)"/>
-<circle cx="100" cy="130" r="4" fill="${metal}"/></svg>`;
-
-const items=[
- ['Classic dress watch','Gold tone case, black dial, leather strap','$1,250','#0d0c0b','#d4af6a','#2b1d12'],
- ['Steel diver','Stainless steel, 200m water resistance','$2,400','#0f2133','#c9ccd1','#5c6168'],
- ['Heritage chronograph','Cream dial, brown leather strap','$3,100','#e8dcc2','#b48a45','#4a2f1a'],
- ['Everyday field watch','Green dial, canvas strap','$680','#1e2a1c','#a9a7a0','#3d3a2c']
-];
-document.getElementById('cards').innerHTML=items.map(([n,m,p,f,me,st])=>`<article class="card"><div class="pic">${watch(f,me,st)}</div><div class="txt"><h3>${n}</h3><p class="meta">${m}</p><p class="price">${p}</p></div></article>`).join('');
+const photos=[2,3,4,5,6,7,8,1];
+document.getElementById('cards').innerHTML=photos.map(n=>`<figure class="ph"><img src="images/watch-${n}.jpg" alt="Watch photographed by KnB Timepieces" loading="lazy"></figure>`).join('');
 
 const icon={
  buy:'<svg viewBox="0 0 48 48" fill="none" stroke="#d4af6a" stroke-width="2"><circle cx="24" cy="24" r="14"/><path d="M24 15v9l6 4"/><path d="M18 6h12M18 42h12"/></svg>',

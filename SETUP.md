@@ -11,6 +11,7 @@ Kept up to date so any future chat can pick up the work.
 - Offers: buying, selling, trading and sourcing watches. No repairs.
 - Content source: owners' Google Business Profile (description, brands, 6 real Google reviews quoted with first name + last initial). Profile link: https://share.google/ul2gcMxCdC8PhQzLm
 - Logo: `logo.jpg` (full) and `mark.jpg` (monogram crop), from the owners' original logo file.
+- Photos: 8 owner photos copied from the Google Business Profile into images/watch-1..8.jpg (1000px). Excluded: the AI-generated "Wear Your Wealth" graphic, the logo tile, and all customer review photos.
 
 ## Status
 - Phase 1 (hosting, domain, sheet, photos): in progress.
