@@ -7,7 +7,7 @@ Kept up to date so any future chat can pick up the work.
 - Preview URL: https://omg-knb.github.io/knb-timepieces-site/ (noindex; robots.txt blocks crawlers until launch).
 - Domain: none yet. Owners will buy one themselves.
 - Contact on site: phone (727) 421-5410 (text-first), email knbtimepieces@gmail.com, Instagram @knb.timepieces.
-- Area: Tampa Bay, Florida; ships nationwide (US).
+- Area: Tampa Bay, Florida; ships nationwide (US), fully insured.
 - Offers: buying, selling, trading and sourcing watches. No repairs.
 - Content source: owners' Google Business Profile (description, brands, 6 real Google reviews quoted with first name + last initial). Profile link: https://share.google/ul2gcMxCdC8PhQzLm
 - Logo: `logo.jpg` (full) and `mark.jpg` (monogram crop), from the owners' original logo file.
