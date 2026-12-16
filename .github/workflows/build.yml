@@ -21,6 +21,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check domain (temporary)
+        continue-on-error: true
+        run: |
+          dig +short knbtimepieces.com A; dig +short www.knbtimepieces.com
+          curl -sI -m 15 http://knbtimepieces.com/ | head -5
+          curl -sI -m 15 https://knbtimepieces.com/ | head -5 || echo "no https yet"
+          curl -sI -m 15 https://omg-knb.github.io/knb-timepieces-site/ | head -5
       - run: node scripts/build.mjs
       - name: Commit changes
         run: |

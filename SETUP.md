@@ -4,7 +4,7 @@ Kept up to date so any future chat can pick up the work.
 
 ## Where things live
 - Code and hosting: GitHub repo `omg-knb/knb-timepieces-site` (public), served by GitHub Pages from the `main` branch root.
-- Preview URL: https://omg-knb.github.io/knb-timepieces-site/ (noindex; robots.txt blocks crawlers until launch).
+- Preview URL: https://knbtimepieces.com/ (noindex; robots.txt blocks crawlers until launch).
 - Domain: none yet. Owners will buy one themselves.
 - Contact on site: phone (727) 421-5410 (text-first), email knbtimepieces@gmail.com, Instagram @knb.timepieces.
 - Area: Tampa Bay, Florida; ships nationwide (US), fully insured.
