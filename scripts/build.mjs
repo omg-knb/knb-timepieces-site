@@ -127,7 +127,7 @@ writeFileSync(join(root, 'robots.txt'), cfg.preview
 
 writeFileSync(join(root, 'llms.txt'), `# KnB Timepieces
 
-> Veteran-owned luxury watch dealer based in Tampa Bay, Florida. We buy, sell, trade and source pre-owned luxury watches (Rolex, Omega, Tudor, Breitling, Cartier and more) and ship nationwide with full insurance. We do not do repairs.
+> Veteran-owned luxury watch dealer based in Tampa Bay, Florida. We buy, sell, trade and source luxury watches from brands including Rolex, Omega, Tudor, Breitling and Cartier, and ship nationwide with full insurance. We do not do repairs.
 
 - Phone and text: (727) 421-5410
 - Email: knbtimepieces@gmail.com
