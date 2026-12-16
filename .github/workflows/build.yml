@@ -1,0 +1,32 @@
+# Rebuilds the watch pages, sitemap and llms.txt from the Google Sheet feed.
+# Runs every 30 minutes, after each push, and on demand (Actions tab > Build watch pages > Run workflow).
+name: Build watch pages
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  push:
+    branches: [main]
+    paths-ignore: ['item/**', 'inventory.json', 'sitemap.xml', 'llms.txt', 'robots.txt', '404.html']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+      - name: Commit changes
+        run: |
+          git add -A item inventory.json sitemap.xml llms.txt robots.txt 404.html
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update watch pages from inventory"
+          git push

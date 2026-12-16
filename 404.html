@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KnB Timepieces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/knb-timepieces-site/site.css">
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="/knb-timepieces-site/"><img src="/knb-timepieces-site/mark.jpg" alt="KnB monogram"><span>KnB<small>TIMEPIECES</small></span></a>
+<ul><li><a href="/knb-timepieces-site/#collection">Pieces</a></li><li><a href="/knb-timepieces-site/#services">Services</a></li><li><a href="/knb-timepieces-site/#about">About</a></li><li><a href="/knb-timepieces-site/#reviews">Reviews</a></li><li><a href="/knb-timepieces-site/#contact">Contact</a></li></ul>
+<a class="btn" href="/knb-timepieces-site/#contact">Enquire</a>
+</div></nav>
+<div id="page"><main class="band nf"><div class="wrap"><h1>Loading…</h1></div></main></div>
+<footer><div class="wrap">
+<a class="brand" href="/knb-timepieces-site/"><img src="/knb-timepieces-site/mark.jpg" alt=""><span>KnB<small>TIMEPIECES</small></span></a>
+<span><a href="https://www.instagram.com/knb.timepieces/" rel="noopener">Instagram</a> · <a href="tel:+17274215410">(727) 421-5410</a> · © 2026 KnB Timepieces. Preview, not yet live.</span>
+</div></footer>
+<script type="module">
+// GitHub Pages serves this for any address that has no page yet. If it is a watch
+// that was added since the last build, draw its page from the live feed.
+import { itemMain, slugOf, esc } from '/knb-timepieces-site/assets/item-template.js';
+const base = '/knb-timepieces-site/', FEED = 'https://script.google.com/macros/s/AKfycbzhXsfFxoTEun2oWHuyGtdbZDd2TbtWoewTmkXJbyctODUqZEd5oCJNUZ4FJMOOGnxj/exec';
+const page = document.getElementById('page');
+const m = location.pathname.slice(base.length - 1).match(/^\/item\/([^/]+)\/?$/);
+const msg = (h, p) => { page.innerHTML = '<main class="band nf"><div class="wrap"><h1>' + h + '</h1><p class="lede">' + p + '</p><div class="cta"><a class="btn" href="' + base + '#collection">See available watches</a><a class="btn ghost" href="' + base + '#contact">Contact us</a></div></div></main>'; };
+const load = s => { const sc = document.createElement('script'); sc.src = base + 'assets/' + s; document.body.appendChild(sc); };
+if (!m) msg('Page not found', 'That page does not exist. It may have moved.');
+else {
+  const want = decodeURIComponent(m[1]).toLowerCase();
+  fetch(FEED).then(r => r.json()).then(d => {
+    const w = (d.items || []).find(x => slugOf(x.id) === want);
+    if (!w) return msg('This watch is no longer available', 'It may have sold. Take a look at what we have now, or tell us what you are looking for and we will help you find it.');
+    document.title = w.title + ' | KnB Timepieces';
+    page.innerHTML = itemMain(w, base);
+    load('item.js'); load('sms.js');
+  }).catch(() => msg('Something went wrong', 'We could not load this watch. Please try again, or text us at (727) 421-5410.'));
+}
+</script>
+</body>
+</html>
