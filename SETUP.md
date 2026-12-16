@@ -22,3 +22,13 @@ Kept up to date so any future chat can pick up the work.
 - Preview first, live only after approval.
 - No AI-generated product images; real items use the owners' photos.
 - No fake reviews, testimonials or claims.
+
+## Inventory feed (Google Sheet + Apps Script)
+- Sheet: "KNB_Timepieces_Tracker" in the owners' Google account (tabs: Overview, Sold, Inventory). The sheet ID is deliberately not stored in this public repo.
+- Script source: `apps-script/Code.gs`, pasted into the sheet via Extensions > Apps Script.
+- One-time: run `setupWebsite()` – adds Inventory columns ID, Show on site, Asking price, Condition, Box & papers, Description; creates "Website Requests" and "Website Spam" tabs; creates Drive folder "KnB Website Photos"; installs the Spam-status trigger.
+- Deploy as Web app (Execute as: Me, Access: Anyone). Paste the /exec URL into `FEED_URL` in index.html.
+- Only columns listed in PUBLIC_FIELDS are sent. Purchase cost and Notes are never sent.
+- A watch appears on the site when "Show on site" = Yes and it has an ID and Watch name.
+- Photos: Drive "KnB Website Photos/<ID>/", shown in file-name order; name the main photo "1 ...".
+- Forms POST to the same URL: saved to "Website Requests" + email to knbtimepieces@gmail.com; links/sales pitches go to "Website Spam" without email; setting Status = Spam moves a row there.
