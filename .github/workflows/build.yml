@@ -24,10 +24,12 @@ jobs:
       - name: Check domain (temporary)
         continue-on-error: true
         run: |
-          dig +short knbtimepieces.com A; dig +short www.knbtimepieces.com
-          curl -sI -m 15 http://knbtimepieces.com/ | head -5
-          curl -sI -m 15 https://knbtimepieces.com/ | head -5 || echo "no https yet"
-          curl -sI -m 15 https://omg-knb.github.io/knb-timepieces-site/ | head -5
+          sleep 60
+          curl -sI -m 15 https://www.knbtimepieces.com/ | grep -iE '^(HTTP|location)'
+          curl -s -m 15 https://knbtimepieces.com/item/br26/ | grep -oE '<title>[^<]*|canonical" href="[^"]*'
+          curl -s -o /dev/null -w 'missing page status %{http_code}\n' https://knbtimepieces.com/item/zz99/
+          curl -s -m 15 https://knbtimepieces.com/404.html | grep -oE "base = '[^']*'"
+          curl -s -m 15 https://knbtimepieces.com/sitemap.xml | head -5
       - run: node scripts/build.mjs
       - name: Commit changes
         run: |
