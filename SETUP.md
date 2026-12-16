@@ -1,0 +1,19 @@
+# KnB Timepieces website: setup record
+
+Kept up to date so any future chat can pick up the work.
+
+## Where things live
+- Code and hosting: GitHub repo `omg-knb/knb-timepieces-site` (public), served by GitHub Pages from the `main` branch root.
+- Preview URL: https://omg-knb.github.io/knb-timepieces-site/ (noindex; robots.txt blocks crawlers until launch).
+- Domain: none yet. Owners will buy one themselves.
+- Logo: `logo.jpg` (full) and `mark.jpg` (monogram crop), from the owners' original logo file.
+
+## Status
+- Phase 1 (hosting, domain, sheet, photos): in progress.
+- Inventory Google Sheet, Drive photo folder and Apps Script feed: not set up yet.
+- Watch listings on the preview are placeholders, not real stock.
+
+## Rules from the owners
+- Preview first, live only after approval.
+- No AI-generated product images; real items use the owners' photos.
+- No fake reviews, testimonials or claims.
