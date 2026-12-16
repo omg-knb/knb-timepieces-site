@@ -251,7 +251,7 @@ const quotes=[
 document.getElementById('quotes').innerHTML=quotes.map(([q,n])=>`<blockquote><span class="stars" aria-label="5 stars">★★★★★</span><p>${q}</p><cite>${n}, Google review</cite></blockquote>`).join('');
 
 // Live inventory: paste the Apps Script web app URL here once it is deployed.
-const FEED_URL='';
+const FEED_URL='https://script.google.com/macros/s/AKfycbzhXsfFxoTEun2oWHuyGtdbZDd2TbtWoewTmkXJbyctODUqZEd5oCJNUZ4FJMOOGnxj/exec';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>{const n=Number(String(v).replace(/[^0-9.]/g,''));return n?'$'+n.toLocaleString('en-US'):'Price on request'};
 function renderInv(d){

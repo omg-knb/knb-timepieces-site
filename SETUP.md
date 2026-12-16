@@ -27,7 +27,7 @@ Kept up to date so any future chat can pick up the work.
 - Sheet: "KNB_Timepieces_Tracker" in the owners' Google account (tabs: Overview, Sold, Inventory). The sheet ID is deliberately not stored in this public repo.
 - Script source: `apps-script/Code.gs`, pasted into the sheet via Extensions > Apps Script.
 - One-time: run `setupWebsite()` – adds Inventory columns ID, Show on site, Asking price, Condition, Box & papers, Description; creates "Website Requests" and "Website Spam" tabs; creates Drive folder "KnB Website Photos"; installs the Spam-status trigger.
-- Deploy as Web app (Execute as: Me, Access: Anyone). Paste the /exec URL into `FEED_URL` in index.html.
+- Deployed web app URL (public by design): https://script.google.com/macros/s/AKfycbzhXsfFxoTEun2oWHuyGtdbZDd2TbtWoewTmkXJbyctODUqZEd5oCJNUZ4FJMOOGnxj/exec – set as FEED_URL in index.html. After editing the script, use Deploy > Manage deployments > edit > New version so this URL stays the same.
 - Only columns listed in PUBLIC_FIELDS are sent. Purchase cost and Notes are never sent.
 - A watch appears on the site when "Show on site" = Yes and it has an ID and Watch name.
 - Photos: Drive "KnB Website Photos/<ID>/", shown in file-name order; name the main photo "1 ...".
