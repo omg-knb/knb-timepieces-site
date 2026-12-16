@@ -32,3 +32,11 @@ Kept up to date so any future chat can pick up the work.
 - A watch appears on the site when "Show on site" = Yes and it has an ID and Watch name.
 - Photos: Drive "KnB Website Photos/<ID>/", shown in file-name order; name the main photo "1 ...".
 - Forms POST to the same URL: saved to "Website Requests" + email to knbtimepieces@gmail.com; links/sales pitches go to "Website Spam" without email; setting Status = Spam moves a row there.
+
+## Watch pages (built automatically)
+- `scripts/build.mjs` reads the feed (URL in `site.config.json`) and writes `item/<id>/index.html` for each listed watch, plus `inventory.json` (saved copy the homepage shows instantly), `sitemap.xml`, `llms.txt`, `robots.txt` and `404.html`. A watch that is no longer listed has its page removed.
+- `.github/workflows/build.yml` runs it every 30 minutes, after each push, and on demand (GitHub > Actions > Build watch pages > Run workflow). It commits only when something changed. GitHub pauses scheduled runs after 60 days without repo activity; re-enable in the Actions tab if that happens.
+- `assets/item-template.js` is the one template for a watch page, used by the build and by `404.html`. When someone opens a watch added since the last build, 404.html draws it from the live feed; a sold watch shows "no longer available".
+- `assets/sms.js`: on phones "Text us" opens Messages; on computers it shows a QR code (generated in the browser by `assets/qrcode.js`, MIT).
+- Styles are shared in `site.css`.
+- Going live: set `preview` to false and `siteUrl`/`basePath` to the new domain in `site.config.json`, and remove the noindex meta in `index.html`.
