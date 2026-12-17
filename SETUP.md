@@ -49,3 +49,8 @@ Kept up to date so any future chat can pick up the work.
 ## Google Search Console
 - Domain property knbtimepieces.com, verified by the owners with a TXT record in Cloudflare DNS (do not delete that TXT record). Sitemap https://knbtimepieces.com/sitemap.xml submitted 2026-12-17.
 - GA4: not set up yet. When the owners send the Measurement ID (G-...), add the gtag snippet to index.html and the build's page head.
+
+## Sell or trade page (/sell/)
+- `sell/index.html` + `assets/sell.js`. Photos are shrunk in the browser (max 6, 1600px JPEG) and posted with the form to the Apps Script web app as photo0..photo5.
+- Apps Script saves them (private, not shared) to Drive folder "KnB Sell Requests/<date> <name>", puts the folder link in the new "Photos" column of Website Requests, and attaches them to the notification email. Spam photos are never saved.
+- Currently a hidden preview (noindex, not linked from the homepage) until the owners approve. To publish: remove the robots meta in sell/index.html, add a "Sell" link to the homepage nav and services card, and add /sell/ to the sitemap in scripts/build.mjs.

@@ -6,6 +6,8 @@
  *         Only the PUBLIC_FIELDS below are ever sent. Purchase cost, notes and any other
  *         column are never read into the response.
  * POST -> saves a website form request to "Website Requests" and emails the owners.
+ *         Photos sent with the sell/trade form are saved (private) in Drive under
+ *         "KnB Sell Requests", and the folder link goes in the Photos column.
  *         Obvious spam goes to "Website Spam" with no email.
  */
 
@@ -14,6 +16,7 @@ const CONFIG = {
   requestsTab: 'Website Requests',
   spamTab: 'Website Spam',
   photoFolderName: 'KnB Website Photos',
+  sellPhotoFolderName: 'KnB Sell Requests', // private: photos people send with the sell/trade form
   notifyEmail: 'knbtimepieces@gmail.com',
   cacheSeconds: 300
 };
@@ -30,7 +33,7 @@ const PUBLIC_FIELDS = {
 };
 const SHOW_COLUMN = 'Show on site';
 const NEW_INVENTORY_COLUMNS = ['ID', 'Show on site', 'Asking price', 'Condition', 'Box & papers', 'Description'];
-const REQUEST_HEADERS = ['Received', 'Status', 'Name', 'Email', 'Phone', 'Interested in', 'Message', 'Page'];
+const REQUEST_HEADERS = ['Received', 'Status', 'Name', 'Email', 'Phone', 'Interested in', 'Message', 'Page', 'Photos'];
 
 /** Run once from the Apps Script editor: adds the website columns, tabs and photo folder. */
 function setupWebsite() {
@@ -116,22 +119,51 @@ function photosFor_(root, id) {
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.website) return json_({ ok: true }); // honeypot field filled = bot
-  const row = [new Date(), 'New', clip_(p.name), clip_(p.email), clip_(p.phone), clip_(p.topic), clip_(p.message, 3000), clip_(p.page)];
+  const row = [new Date(), 'New', clip_(p.name), clip_(p.email), clip_(p.phone), clip_(p.topic), clip_(p.message, 3000), clip_(p.page), ''];
   const spam = looksLikeSpam_(p);
   const ss = SpreadsheetApp.getActive();
   if (spam) {
     row[1] = 'Spam';
-    ss.getSheetByName(CONFIG.spamTab).appendRow(row);
-  } else {
-    ss.getSheetByName(CONFIG.requestsTab).appendRow(row);
-    MailApp.sendEmail({
-      to: CONFIG.notifyEmail,
-      replyTo: isEmail_(p.email) ? p.email : CONFIG.notifyEmail,
-      subject: 'Website request: ' + (p.topic || 'General') + ' from ' + (p.name || 'someone'),
-      body: REQUEST_HEADERS.slice(2).map((h, i) => h + ': ' + row[i + 2]).join('\n')
-    });
+    ss.getSheetByName(CONFIG.spamTab).appendRow(row); // photos from spam are never saved
+    return json_({ ok: true });
   }
+  const req = ss.getSheetByName(CONFIG.requestsTab);
+  if (!req.getRange(1, REQUEST_HEADERS.length).getValue()) req.getRange(1, REQUEST_HEADERS.length).setValue('Photos');
+  let blobs = [];
+  try { blobs = photosFromPost_(p); } catch (err) { row[6] += '\n(Photos could not be saved: ' + err.message + ')'; }
+  if (blobs.length) {
+    const folder = sellFolder_().createFolder(Utilities.formatDate(row[0], Session.getScriptTimeZone(), 'yyyy-MM-dd HHmm') + ' ' + clip_(p.name, 60));
+    blobs.forEach(b => folder.createFile(b));
+    row[8] = folder.getUrl();
+  }
+  req.appendRow(row);
+  MailApp.sendEmail({
+    to: CONFIG.notifyEmail,
+    replyTo: isEmail_(p.email) ? p.email : CONFIG.notifyEmail,
+    subject: 'Website request: ' + (p.topic || 'General') + ' from ' + (p.name || 'someone'),
+    body: REQUEST_HEADERS.slice(2).map((h, i) => h + ': ' + row[i + 2]).join('\n'),
+    attachments: blobs.slice(0, 6)
+  });
   return json_({ ok: true });
+}
+
+// Up to 6 photos posted as data URLs (photo0..photo5). JPEG/PNG only, 5 MB each at most.
+function photosFromPost_(p) {
+  const out = [];
+  for (let i = 0; i < 6; i++) {
+    const v = p['photo' + i];
+    if (!v) continue;
+    const m = /^data:(image\/(jpeg|png));base64,([A-Za-z0-9+/=]+)$/.exec(v);
+    if (!m) continue;
+    const bytes = Utilities.base64Decode(m[3]);
+    if (bytes.length > 5 * 1024 * 1024) continue;
+    out.push(Utilities.newBlob(bytes, m[1], 'photo-' + (i + 1) + (m[2] === 'png' ? '.png' : '.jpg')));
+  }
+  return out;
+}
+function sellFolder_() {
+  const it = DriveApp.getFoldersByName(CONFIG.sellPhotoFolderName);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(CONFIG.sellPhotoFolderName);
 }
 
 function looksLikeSpam_(p) {
