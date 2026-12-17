@@ -1,6 +1,6 @@
 {
   "siteUrl": "https://knbtimepieces.com",
   "basePath": "/",
-  "preview": true,
+  "preview": false,
   "feedUrl": "https://script.google.com/macros/s/AKfycbzhXsfFxoTEun2oWHuyGtdbZDd2TbtWoewTmkXJbyctODUqZEd5oCJNUZ4FJMOOGnxj/exec"
 }
