@@ -1,3 +1,4 @@
-# Preview: keep search engines out until the owners approve going live.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://knbtimepieces.com/sitemap.xml
