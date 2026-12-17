@@ -38,7 +38,7 @@ ${extra}</head>
 
 const nav = home => `<nav><div class="wrap">
 <a class="brand" href="${home}"><img src="${home}mark.jpg" alt="KnB monogram"><span>KnB<small>TIMEPIECES</small></span></a>
-<ul><li><a href="${home}#collection">Pieces</a></li><li><a href="${home}#services">Services</a></li><li><a href="${home}#about">About</a></li><li><a href="${home}#reviews">Reviews</a></li><li><a href="${home}#contact">Contact</a></li></ul>
+<ul><li><a href="${home}#collection">Pieces</a></li><li><a href="${home}sell/">Sell</a></li><li><a href="${home}#about">About</a></li><li><a href="${home}#reviews">Reviews</a></li><li><a href="${home}#contact">Contact</a></li></ul>
 <a class="btn" href="${home}#contact">Enquire</a>
 </div></nav>`;
 
@@ -114,7 +114,7 @@ writeFileSync(join(root, 'inventory.json'), JSON.stringify({ items }, null, 1) +
 
 writeFileSync(join(root, '404.html'), notFound());
 
-const urls = [`${site}/`, ...items.map(w => `${site}/item/${slugOf(w.id)}/`)];
+const urls = [`${site}/`, `${site}/sell/`, ...items.map(w => `${site}/item/${slugOf(w.id)}/`)];
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
@@ -141,7 +141,7 @@ ${items.length ? items.map(w => `- [${w.title}](${site}/item/${slugOf(w.id)}/): 
 ## Services
 
 - Buy a watch: browse what is available or ask us to find a specific model.
-- Sell or trade: get an offer on your watch, or trade toward another.
+- Sell or trade: get an offer on your watch, or trade toward another. Send details and photos at ${site}/sell/
 - Sourcing: tell us the watch you want and we will look for it.
 `);
 

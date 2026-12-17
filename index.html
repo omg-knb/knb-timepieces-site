@@ -26,7 +26,7 @@
     <a class="brand" href="#top"><img src="mark.jpg" alt="KnB monogram"><span>KnB<small>TIMEPIECES</small></span></a>
     <ul>
       <li><a href="#collection">Pieces</a></li>
-      <li><a href="#services">Services</a></li>
+      <li><a href="sell/">Sell</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -151,7 +151,7 @@ const icon={
 };
 const svc=[
  ['buy','Buy a watch','Browse our pieces or tell us what you are hunting for and we will help you find it.'],
- ['sell','Sell or trade','Have a watch you are ready to part with? Get a fair offer or trade toward something new.'],
+ ['sell','Sell or trade','Have a watch you are ready to part with? Get a fair offer or trade toward something new. <a href="sell/">Send us details and photos</a>.'],
  ['auth','Looking for something specific?','Tell us the watch you want and we will let you know if we can find it.']
 ];
 document.getElementById('svc').innerHTML=svc.map(([i,h,p])=>`<div class="item">${icon[i]}<h3>${h}</h3><p>${p}</p></div>`).join('');
