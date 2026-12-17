@@ -44,4 +44,4 @@ Kept up to date so any future chat can pick up the work.
 ## Domain
 - knbtimepieces.com, bought by the owners on Cloudflare. DNS (Cloudflare, all "DNS only"/grey cloud): four A records for @ pointing to 185.199.108.153, .109.153, .110.153, .111.153 and CNAME www -> omg-knb.github.io.
 - GitHub Pages custom domain is set (CNAME file in the repo) with Enforce HTTPS on. The old github.io address and www both redirect to https://knbtimepieces.com/.
-- Still in preview: noindex on every page and robots.txt blocks crawlers until the owners approve going live.
+- Live since 2026-12-17 (owners approved). Search engines allowed; sitemap at /sitemap.xml. To hide again, set "preview": true in site.config.json and re-add the noindex meta to index.html.
