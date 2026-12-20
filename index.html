@@ -26,6 +26,7 @@
     <a class="brand" href="#top"><img src="mark.jpg" alt="KnB monogram"><span>KnB<small>TIMEPIECES</small></span></a>
     <ul>
       <li><a href="#collection">Pieces</a></li>
+      <li><a href="#past">Sold</a></li>
       <li><a href="sell/">Sell</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#reviews">Reviews</a></li>
@@ -59,6 +60,17 @@
     </div>
     <div class="grid" id="cards"></div>
     <p class="note">A selection of pieces we have handled. Ask us what is available now; live inventory with prices is coming soon.</p>
+  </div>
+</section>
+
+<section class="band past" id="past">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Previously sold</h2><p class="lede" style="margin-top:12px">Pieces that have passed through our hands, photographed by us. Most of these we can find again.</p></div>
+      <a class="btn ghost" href="#contact" data-find="">Request a watch</a>
+    </div>
+    <div class="grid" id="pastcards"></div>
+    <p class="note">Sold pieces are shown for reference. Availability and pricing of a replacement depend on the market; tell us what you are after and we will tell you honestly what we can do.</p>
   </div>
 </section>
 
@@ -172,6 +184,24 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=v=>{const n=Number(String(v).replace(/[^0-9.]/g,''));return n?'$'+n.toLocaleString('en-US'):'Price on request'};
 const bp=v=>/^y/i.test(v)?'Box & papers':/^n/i.test(v)?'Watch only':v;
 const metaOf=w=>[w.reference,w.condition,bp(w.boxPapers)].filter(Boolean).join(' · ');
+// Previously sold pieces. Later this list can come from the Sold tab of the sheet
+// (a "Show as past piece" column), the same way Available now comes from Inventory.
+const PAST=[
+ {title:'Tudor Black Bay S&G',meta:'Steel and gold · White dial',photo:'images/watch-1.jpg',again:true},
+ {title:'Omega Seamaster Diver 300M',meta:'Green dial · Rubber strap',photo:'images/watch-2.jpg',again:true},
+ {title:'Omega Seamaster Diver 300M',meta:'White dial · Rubber strap',photo:'images/watch-4.jpg',again:true},
+ {title:'Omega Seamaster Planet Ocean 600M',meta:'Blue ceramic bezel',photo:'images/watch-8.jpg',again:true},
+ {title:'Omega Seamaster Aqua Terra',meta:'Grey dial · Steel bracelet',photo:'images/watch-5.jpg',again:true},
+ {title:'Breitling Avenger GMT',meta:'Blue dial · Steel bracelet',photo:'images/watch-6.jpg',again:false},
+ {title:'Omega Seamaster Aqua Terra',meta:'Blue dial · Steel bracelet',photo:'images/watch-7.jpg',again:true},
+];
+document.getElementById('pastcards').innerHTML=PAST.map((w,i)=>`<article class="card sold"><div class="pic"><img src="${esc(w.photo)}" alt="${esc(w.title)}, sold by KnB Timepieces" loading="lazy"><span class="tag">Sold</span></div><div class="txt"><h3>${esc(w.title)}</h3><p class="meta">${esc(w.meta)}</p>${w.again?'<p class="again">Can usually source again</p>':''}<div class="acts"><a class="btn ghost" href="#contact" data-find="${i}">Find me one</a><a class="btn ghost sms" href="sms:+17274215410?&amp;body=${encodeURIComponent('Hi KnB, can you find me a '+w.title+' like the one you sold?')}" aria-label="Text us about a ${esc(w.title)}">Text</a></div></div></article>`).join('');
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-find]');if(!a)return;
+  const w=PAST[a.dataset.find];
+  document.getElementById('topic').value='Finding a specific watch';
+  if(w)document.getElementById('msg').value='Hi, I saw the '+w.title+' ('+w.meta+') in your sold pieces. Could you find me one like it?';
+});
 let inv=[],cur=null,pi=0;
 const dlg=document.getElementById('dlg'),dtr=document.getElementById('dtr');
 function showPhoto(i){const n=cur.photos.length;if(!n)return;pi=(i+n)%n;dtr.scrollTo({left:dtr.clientWidth*pi,behavior:'smooth'});document.getElementById('dn').textContent=(pi+1)+' / '+n}
